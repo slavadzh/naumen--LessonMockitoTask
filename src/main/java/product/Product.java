@@ -18,6 +18,11 @@ public class Product {
      */
     private int count;
 
+    /**
+     * Логическая ошибка:
+     * Не проверяется name - может быть null
+     * Не проверятся count - может быть < 0
+     */
     public Product(String name, int count) {
         this.name = name;
         this.count = count;
@@ -34,6 +39,9 @@ public class Product {
     /**
      * Добавить количество товаров
      * @param count значение, на которое нужно увеличить количество товаров
+     * Логическая ошибка:
+     * Может уменьшать количество, если count < 0
+     *
      */
     public void addCount(int count) {
         this.count += count;
@@ -42,11 +50,18 @@ public class Product {
     /**
      * Вычесть количество товаров
      * @param count значение, на которое нужно уменьшить количество товаров
+     *
+     * Логическая ошибка:
+     * Может увеличивать количество, если count < 0
      */
     public void subtractCount(int count) {
         addCount(-count);
     }
 
+    /**
+     * Логическая ошибка:
+     * Сравнение идёт только по name: Product("Apple", 10) == Product("Apple", 100)
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -59,6 +74,10 @@ public class Product {
         return Objects.equals(name, product.name);
     }
 
+    /**
+     * Логическая ошибка:
+     * повторяет ошибку equals
+     */
     @Override
     public int hashCode() {
         return Objects.hashCode(name);
